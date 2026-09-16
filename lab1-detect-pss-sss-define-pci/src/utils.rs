@@ -1,4 +1,6 @@
 use num_complex::Complex64;
+use rustfft::FftPlanner;
+use rustfft::num_complex::Complex as RustFftComplex;
 use std::fs;
 
 pub enum Nid2 {
@@ -44,20 +46,57 @@ pub fn correlator(pattern: &[Complex64], samples: &[Complex64]) -> (usize, f64) 
     let m = pattern.len();
     assert!(samples.len() >= m, "samples shorter than pattern");
 
-    let correlations: Vec<Complex64> = (0..=samples.len() - m)
+    let pattern_norm: f64 = pattern.iter().map(|p| p.norm_sqr()).sum::<f64>().sqrt();
+
+    let correlations: Vec<f64> = (0..=samples.len() - m)
         .map(|k| {
-            pattern
+            let window = &samples[k..k + m];
+
+            let raw: Complex64 = pattern
                 .iter()
-                .zip(samples[k..k + m].iter())
+                .zip(window.iter())
                 .map(|(p, s)| p.conj() * s)
-                .sum()
+                .sum();
+
+            let window_norm: f64 = window.iter().map(|s| s.norm_sqr()).sum::<f64>().sqrt();
+
+            raw.norm() / (pattern_norm * window_norm)
         })
         .collect();
 
-    let (peak_idx, peak_val) = correlations
+    let (peak_idx, &peak_val) = correlations
         .iter()
         .enumerate()
-        .max_by(|(_, a), (_, b)| a.norm().partial_cmp(&b.norm()).unwrap())
+        .filter(|(_, v)| !v.is_nan())
+        .max_by(|(_, a), (_, b)| a.partial_cmp(b).unwrap())
         .unwrap();
-    (peak_idx, peak_val.norm())
+
+    (peak_idx, peak_val)
+}
+
+pub fn pss_to_time_domain(d_u: &[Complex64]) -> Vec<Complex64> {
+    const N: usize = 128;
+    let mut freq_domain = vec![Complex64::new(0.0, 0.0); N];
+
+    for (i, &val) in d_u[31..62].iter().enumerate() {
+        freq_domain[1 + i] = val;
+    }
+
+    for (i, &val) in d_u[0..31].iter().enumerate() {
+        freq_domain[97 + i] = val;
+    }
+
+    let mut buffer: Vec<RustFftComplex<f64>> = freq_domain
+        .iter()
+        .map(|c| RustFftComplex::new(c.re, c.im))
+        .collect();
+
+    let mut planner = FftPlanner::new();
+    let ifft = planner.plan_fft_inverse(N);
+    ifft.process(&mut buffer);
+
+    buffer
+        .iter()
+        .map(|c| Complex64::new(c.re, c.im) / (N as f64))
+        .collect()
 }
