@@ -1,20 +1,31 @@
-use crate::utils::pss_to_time_domain;
+use crate::utils::{detect_pss, detect_sss, extract_sss};
 
 mod utils;
 
-// TODO: apply IFFT to PSS
-
 fn main() {
     let samples = utils::read_file("data/lte_pss_sss_pbch_iq_s16le.pcm");
-    let pss_zero = pss_to_time_domain(&utils::generate_pss(utils::Nid2::Zero));
-    let pss_one = pss_to_time_domain(&utils::generate_pss(utils::Nid2::One));
-    let pss_two = pss_to_time_domain(&utils::generate_pss(utils::Nid2::Two));
+    println!("Отсчётов: {}", samples.len());
 
-    let (peak_idx_zero, peak_val_zero) = utils::correlator(&pss_zero, &samples);
-    let (peak_idx_one, peak_val_one) = utils::correlator(&pss_one, &samples);
-    let (peak_idx_two, peak_val_two) = utils::correlator(&pss_two, &samples);
+    println!("1) Поиск PSS:");
+    let (nid2, pss_idx, pss_peak) = detect_pss(&samples);
+    println!("   => NID(2) = {nid2}, PSS начинается с отсчёта {pss_idx} (пик {pss_peak:.4})");
 
-    println!("ZERO peak at {}: {:#?}", peak_idx_zero, peak_val_zero);
-    println!("ONE peak at {}: {:#?}", peak_idx_one, peak_val_one);
-    println!("TWO peak at {}: {:#?}", peak_idx_two, peak_val_two);
+    println!("2) Поиск SSS (для каждого найденного PSS):");
+    let mut result: Option<(usize, bool, f64)> = None;
+    for &p in &[pss_idx] {
+        let Some(rx) = extract_sss(p, &samples) else {
+            continue;
+        };
+        let (nid1, sf5, metric) = detect_sss(&rx, nid2);
+        println!(
+            "   PSS@{p}: NID(1) = {nid1}, subframe {}, метрика {metric:.4}",
+            if sf5 { 5 } else { 0 }
+        );
+        if result.map_or(true, |r| metric > r.2) {
+            result = Some((nid1, sf5, metric));
+        }
+    }
+
+    let (nid1, _, _) = result.expect("SSS не найден");
+    println!("3) PCI = 3*{nid1} + {nid2} = {}", 3 * nid1 + nid2);
 }
