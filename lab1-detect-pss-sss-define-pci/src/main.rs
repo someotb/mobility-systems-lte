@@ -3,14 +3,14 @@ use crate::utils::{detect_pss, detect_sss, extract_sss};
 mod utils;
 
 fn main() {
-    let samples = utils::read_file("data/lte_pss_sss_pbch_iq_s16le.pcm");
+    let samples = utils::read_file("data/rec");
     println!("Отсчётов: {}", samples.len());
 
     println!("1) Поиск PSS:");
     let (nid2, pss_idx, pss_peak) = detect_pss(&samples);
     println!("   => NID(2) = {nid2}, PSS начинается с отсчёта {pss_idx} (пик {pss_peak:.4})");
 
-    println!("2) Поиск SSS (для каждого найденного PSS):");
+    println!("2) Поиск SSS:");
     let mut result: Option<(usize, bool, f64)> = None;
     for &p in &[pss_idx] {
         let Some(rx) = extract_sss(p, &samples) else {
@@ -18,7 +18,7 @@ fn main() {
         };
         let (nid1, sf5, metric) = detect_sss(&rx, nid2);
         println!(
-            "   PSS@{p}: NID(1) = {nid1}, subframe {}, метрика {metric:.4}",
+            "   PSS@{p}: NID(1) = {nid1}, subframe {}, корреляция {metric:.4}",
             if sf5 { 5 } else { 0 }
         );
         if result.map_or(true, |r| metric > r.2) {
