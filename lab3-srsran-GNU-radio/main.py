@@ -27,14 +27,14 @@ for slot in range(1):
 
 grid = np.array(grid)
 
-plt.figure(1)
+plt.figure(1, figsize=(8,8))
 plt.plot(t, np.abs(x), linewidth=0.8)
 plt.title("LTE Downlink — Time Domain")
 plt.xlabel("Time (ms)")
 plt.ylabel("Amplitude")
 plt.grid(True, alpha=0.4)
 
-plt.figure(2)
+plt.figure(2, figsize=(8,8))
 plt.imshow(np.abs(grid.T), aspect="auto", cmap="jet")
 plt.title("LTE Resource Grid")
 plt.xlabel("OFDM Symbol")
