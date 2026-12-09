@@ -3,7 +3,7 @@ use crate::utils::{detect_pss, detect_sss, extract_sss};
 mod utils;
 
 fn main() {
-    let samples = utils::read_file("data/rec");
+    let samples = utils::read_file("data/lte_pss_sss_pbch_iq_s16le.pcm");
     println!("Отсчётов: {}", samples.len());
 
     println!("1) Поиск PSS:");

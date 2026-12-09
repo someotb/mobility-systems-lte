@@ -13,7 +13,7 @@ x = iq[pos : pos + n_time]
 t = np.arange(len(x)) / FS * 1000
 
 grid = []
-for slot in range(1000):
+for slot in range(4):
     for symbol in range(7):
         cp = 160 * NFFT // 2048 if symbol == 0 else 144 * NFFT // 2048
 
