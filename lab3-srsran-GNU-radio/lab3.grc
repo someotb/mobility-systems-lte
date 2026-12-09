@@ -42,7 +42,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [456, 216.0]
+    coordinate: [176, 12.0]
     rotation: 0
     state: enabled
 - name: blocks_file_sink_0
@@ -60,9 +60,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [312, 220.0]
+    coordinate: [304, 36.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: qtgui_freq_sink_x_0
   id: qtgui_freq_sink_x
   parameters:
@@ -141,7 +141,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [456, 308.0]
+    coordinate: [304, 116.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0_0
@@ -222,7 +222,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [456, 436.0]
+    coordinate: [728, 156.0]
     rotation: 0
     state: enabled
 - name: qtgui_waterfall_sink_x_0
@@ -283,7 +283,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [312, 276.0]
+    coordinate: [304, 212.0]
     rotation: 0
     state: enabled
 - name: qtgui_waterfall_sink_x_0_0
@@ -344,13 +344,13 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [312, 404.0]
+    coordinate: [704, 60.0]
     rotation: 0
     state: enabled
 - name: zeromq_rep_sink_0
   id: zeromq_rep_sink
   parameters:
-    address: tcp://*:2100
+    address: tcp://127.0.0.1:2100
     affinity: ''
     alias: ''
     bind: 'True'
@@ -364,13 +364,13 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [312, 336.0]
+    coordinate: [304, 308.0]
     rotation: 0
     state: enabled
 - name: zeromq_rep_sink_0_0
   id: zeromq_rep_sink
   parameters:
-    address: tcp://*:2001
+    address: tcp://127.0.0.1:2001
     affinity: ''
     alias: ''
     bind: 'True'
@@ -384,7 +384,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [312, 464.0]
+    coordinate: [696, 252.0]
     rotation: 0
     state: enabled
 - name: zeromq_req_source_0
@@ -406,7 +406,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [152, 304.0]
+    coordinate: [88, 156.0]
     rotation: 0
     state: enabled
 - name: zeromq_req_source_0_0
@@ -428,7 +428,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [152, 432.0]
+    coordinate: [504, 156.0]
     rotation: 0
     state: enabled
 
