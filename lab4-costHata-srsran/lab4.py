@@ -72,7 +72,7 @@ class lab4(gr.top_block, Qt.QWidget):
         # Blocks
         ##################################################
 
-        self._gain_range = qtgui.Range(1e-11, 2, 1e-1, 7.905492258220145e-08, 200)
+        self._gain_range = qtgui.Range(1e-11, 2, 1e-10, 7.905492258220145e-08, 200)
         self._gain_win = qtgui.RangeWidget(self._gain_range, self.set_gain, "'gain'", "counter_slider", float, QtCore.Qt.Horizontal)
         self.top_layout.addWidget(self._gain_win)
         self.zeromq_req_source_ul = zeromq.req_source(gr.sizeof_gr_complex, 1, 'tcp://127.0.0.1:2101', 100, False, (-1), False)

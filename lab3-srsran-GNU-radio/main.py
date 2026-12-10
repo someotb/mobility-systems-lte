@@ -1,12 +1,12 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-FS = 5.76e6
-NFFT = 384
+FS = 1.92e6
+NFFT = 128
 
 iq = np.fromfile("rec", dtype=np.complex64)
 
-pos = np.argmax(np.abs(iq) > 10)
+pos = np.argmax(np.abs(iq) > 1000)
 
 n_time = int(FS * 0.010)
 x = iq[pos : pos + n_time]
