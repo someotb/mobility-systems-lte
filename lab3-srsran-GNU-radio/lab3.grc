@@ -52,7 +52,7 @@ blocks:
     alias: ''
     append: 'False'
     comment: ''
-    file: /Users/someotb/Code/mobility-systems-lte/lab3-srsran-GNU-radio/rec
+    file: /mnt/mac/Users/someotb/Code/mobility-systems-lte/lab3-srsran-GNU-radio/rec
     type: complex
     unbuffered: 'False'
     vlen: '1'
@@ -62,7 +62,7 @@ blocks:
     bus_structure: null
     coordinate: [304, 36.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: qtgui_freq_sink_x_0
   id: qtgui_freq_sink_x
   parameters:

@@ -10,6 +10,7 @@
 
 from PyQt5 import Qt
 from gnuradio import qtgui
+from gnuradio import blocks
 from gnuradio import gr
 from gnuradio.filter import firdes
 from gnuradio.fft import window
@@ -225,11 +226,14 @@ class lab3(gr.top_block, Qt.QWidget):
 
         self._qtgui_freq_sink_x_0_win = sip.wrapinstance(self.qtgui_freq_sink_x_0.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_freq_sink_x_0_win)
+        self.blocks_file_sink_0 = blocks.file_sink(gr.sizeof_gr_complex*1, '/mnt/mac/Users/someotb/Code/mobility-systems-lte/lab3-srsran-GNU-radio/rec', False)
+        self.blocks_file_sink_0.set_unbuffered(False)
 
 
         ##################################################
         # Connections
         ##################################################
+        self.connect((self.zeromq_req_source_0, 0), (self.blocks_file_sink_0, 0))
         self.connect((self.zeromq_req_source_0, 0), (self.qtgui_freq_sink_x_0, 0))
         self.connect((self.zeromq_req_source_0, 0), (self.qtgui_waterfall_sink_x_0, 0))
         self.connect((self.zeromq_req_source_0, 0), (self.zeromq_rep_sink_0, 0))

@@ -66,19 +66,19 @@ class lab4(gr.top_block, Qt.QWidget):
         ##################################################
         self.sigma = sigma = 8.5155e-6
         self.samp_rate = samp_rate = 5.76e6
-        self.gain = gain = 5
+        self.gain = gain = 7.905492258220145e-08
 
         ##################################################
         # Blocks
         ##################################################
 
-        self._gain_range = qtgui.Range(1, 100, 1, 5, 200)
+        self._gain_range = qtgui.Range(1e-11, 2, 1e-1, 7.905492258220145e-08, 200)
         self._gain_win = qtgui.RangeWidget(self._gain_range, self.set_gain, "'gain'", "counter_slider", float, QtCore.Qt.Horizontal)
         self.top_layout.addWidget(self._gain_win)
-        self.zeromq_req_source_ul = zeromq.req_source(gr.sizeof_gr_complex, 1, 'tcp://localhost:2101', 100, False, (-1), False)
-        self.zeromq_req_source_dl = zeromq.req_source(gr.sizeof_gr_complex, 1, 'tcp://localhost:2000', 100, False, (-1), False)
-        self.zeromq_rep_sink_ul = zeromq.rep_sink(gr.sizeof_gr_complex, 1, 'tcp://*:2001', 100, False, (-1), True)
-        self.zeromq_rep_sink_dl = zeromq.rep_sink(gr.sizeof_gr_complex, 1, 'tcp://*:2100', 100, False, (-1), True)
+        self.zeromq_req_source_ul = zeromq.req_source(gr.sizeof_gr_complex, 1, 'tcp://127.0.0.1:2101', 100, False, (-1), False)
+        self.zeromq_req_source_dl = zeromq.req_source(gr.sizeof_gr_complex, 1, 'tcp://127.0.0.1:2000', 100, False, (-1), False)
+        self.zeromq_rep_sink_ul = zeromq.rep_sink(gr.sizeof_gr_complex, 1, 'tcp://127.0.0.1:2001', 100, False, (-1), True)
+        self.zeromq_rep_sink_dl = zeromq.rep_sink(gr.sizeof_gr_complex, 1, 'tcp://127.0.0.1:2100', 100, False, (-1), True)
         self.qtgui_freq_sink_x_0 = qtgui.freq_sink_c(
             2048, #size
             window.WIN_BLACKMAN_hARRIS, #wintype
@@ -89,7 +89,7 @@ class lab4(gr.top_block, Qt.QWidget):
             None # parent
         )
         self.qtgui_freq_sink_x_0.set_update_time(0.1)
-        self.qtgui_freq_sink_x_0.set_y_axis((-40), 100)
+        self.qtgui_freq_sink_x_0.set_y_axis((-180), (-40))
         self.qtgui_freq_sink_x_0.set_y_label('Relative Gain', 'dB')
         self.qtgui_freq_sink_x_0.set_trigger_mode(qtgui.TRIG_MODE_FREE, 0.0, 0, "")
         self.qtgui_freq_sink_x_0.enable_autoscale(False)

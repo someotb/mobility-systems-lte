@@ -42,16 +42,16 @@ blocks:
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
-    start: '1'
-    step: '1'
-    stop: '100'
-    value: '5'
+    start: 1e-11
+    step: 1e-10
+    stop: '2'
+    value: '7.905492258220145e-08'
     widget: counter_slider
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [88, 440.0]
+    coordinate: [440, 356.0]
     rotation: 0
     state: enabled
 - name: samp_rate
@@ -63,7 +63,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [8, 472.0]
+    coordinate: [192, 364.0]
     rotation: 0
     state: enabled
 - name: sigma
@@ -75,7 +75,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [176, 472.0]
+    coordinate: [328, 364.0]
     rotation: 0
     state: enabled
 - name: analog_noise_source_x_0
@@ -94,7 +94,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [152, 116.0]
+    coordinate: [232, 124.0]
     rotation: 0
     state: enabled
 - name: blocks_add_xx_0
@@ -112,7 +112,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [328, 148.0]
+    coordinate: [464, 144.0]
     rotation: 0
     state: enabled
 - name: blocks_file_sink_0
@@ -122,7 +122,7 @@ blocks:
     alias: ''
     append: 'False'
     comment: ''
-    file: /Users/someotb/Code/mobility-systems-lte/lab4-costHata-srsran/rec
+    file: /mnt/mac/Users/someotb/Code/mobility-systems-lte/lab4-costHata-srsran/rec
     type: complex
     unbuffered: 'False'
     vlen: '1'
@@ -130,7 +130,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [408, 92.0]
+    coordinate: [600, 140.0]
     rotation: 0
     state: disabled
 - name: blocks_multiply_const_vxx_0
@@ -148,7 +148,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [168, 180.0]
+    coordinate: [256, 236.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_dl
@@ -304,13 +304,13 @@ blocks:
     width8: '1'
     width9: '1'
     wintype: window.WIN_BLACKMAN_hARRIS
-    ymax: '100'
-    ymin: '-40'
+    ymax: '-40'
+    ymin: '-180'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [408, 24.0]
+    coordinate: [600, 52.0]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_0
@@ -632,7 +632,7 @@ blocks:
 - name: zeromq_rep_sink_dl
   id: zeromq_rep_sink
   parameters:
-    address: tcp://*:2100
+    address: tcp://127.0.0.1:2100
     affinity: ''
     alias: ''
     bind: 'True'
@@ -646,13 +646,13 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [408, 152.0]
+    coordinate: [600, 212.0]
     rotation: 0
     state: enabled
 - name: zeromq_rep_sink_ul
   id: zeromq_rep_sink
   parameters:
-    address: tcp://*:2001
+    address: tcp://127.0.0.1:2001
     affinity: ''
     alias: ''
     bind: 'True'
@@ -666,13 +666,13 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [408, 240.0]
+    coordinate: [600, 300.0]
     rotation: 0
     state: enabled
 - name: zeromq_req_source_dl
   id: zeromq_req_source
   parameters:
-    address: tcp://localhost:2000
+    address: tcp://127.0.0.1:2000
     affinity: ''
     alias: ''
     bind: 'False'
@@ -688,13 +688,13 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [8, 168.0]
+    coordinate: [8, 212.0]
     rotation: 0
     state: enabled
 - name: zeromq_req_source_ul
   id: zeromq_req_source
   parameters:
-    address: tcp://localhost:2101
+    address: tcp://127.0.0.1:2101
     affinity: ''
     alias: ''
     bind: 'False'
@@ -710,7 +710,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [8, 240.0]
+    coordinate: [8, 300.0]
     rotation: 0
     state: enabled
 
